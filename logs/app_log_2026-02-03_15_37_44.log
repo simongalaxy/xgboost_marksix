@@ -1,0 +1,51 @@
+2026-02-03 15:37:44 - __main__ - INFO - API Scraper initiated.
+2026-02-03 15:37:47 - __main__ - INFO - Class - PostgresDBHandler initiated.
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - select pg_catalog.version()
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [raw sql] {}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - select current_schema()
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [raw sql] {}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - show standard_conforming_strings
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [raw sql] {}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [generated in 0.00015s] {'table_name': 'drawnresults', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - ROLLBACK
+2026-02-03 15:37:47 - __main__ - INFO - Table drawnresults does not exist, creating it now.
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [cached since 0.003265s ago] {'table_name': 'drawnresults', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - 
+CREATE TABLE drawnresults (
+	id VARCHAR NOT NULL, 
+	"drawDate" TIMESTAMP WITHOUT TIME ZONE NOT NULL, 
+	"DrawnNo_1" INTEGER NOT NULL, 
+	"DrawnNo_2" INTEGER NOT NULL, 
+	"DrawnNo_3" INTEGER NOT NULL, 
+	"DrawnNo_4" INTEGER NOT NULL, 
+	"DrawnNo_5" INTEGER NOT NULL, 
+	"DrawnNo_6" INTEGER NOT NULL, 
+	"xDrawnNo" INTEGER NOT NULL, 
+	PRIMARY KEY (id), 
+	UNIQUE (id)
+)
+
+
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - [no key 0.00006s] {}
+2026-02-03 15:37:47 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-02-03 15:37:47 - __main__ - INFO - Table drawnresults created.
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-01-01, endDate: 2026-01-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-02-01, endDate: 2026-02-28
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-03-01, endDate: 2026-03-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-04-01, endDate: 2026-04-30
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-05-01, endDate: 2026-05-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-06-01, endDate: 2026-06-30
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-07-01, endDate: 2026-07-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-08-01, endDate: 2026-08-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-09-01, endDate: 2026-09-30
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-10-01, endDate: 2026-10-31
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-11-01, endDate: 2026-11-30
+2026-02-03 15:37:47 - __main__ - INFO - startDate: 2026-12-01, endDate: 2026-12-31
