@@ -3,20 +3,22 @@ import numpy as np
 from xgboost import XGBRegressor
 
 from sqlalchemy import create_engine
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
 # ---------------------------------------------------------
 # 1. Load historical Mark Six results
 #    Expected columns: n1, n2, n3, n4, n5, n6, special
 #  "Drawnno1"..."xDrawnno"
 # ---------------------------------------------------------
-uri="postgresql://neondb_owner:npg_tECd1u5eVvlW@ep-broad-salad-a1xmi4bn-pooler.ap-southeast-1.aws.neon.tech/marksix?sslmode=require&channel_binding=require"
 
+uri = os.getenv("uri")
 # Create engine
 engine = create_engine(uri)
 
 # Example: read a full table
-df = pd.read_sql("SELECT * FROM drawnresults", engine)
-print(df.head(10))
+df = pd.read_sql('SELECT * FROM drawnresults ORDER BY "drawDate"::date ASC', engine)
+print(df.tail(10))
 
 
 # df = pd.read_csv("data-1769764523503.csv")
